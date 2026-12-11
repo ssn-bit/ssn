@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c8402f">
+  <meta name="description" content="《节令鼓韵》：一款以中国传统节令为灵感的单页手绘节奏游戏。五关原创五声音阶音乐，键盘、鼠标与触屏皆可游玩。">
+  <title>节令鼓韵 · 五时节拍</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#app">跳到主要内容</a>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div id="app" class="app">
+    <!-- ================= 开始菜单 ================= -->
+    <section id="screen-menu" class="screen screen-menu is-active" aria-labelledby="game-title">
+      <div class="corner-stamp" aria-hidden="true">五声</div>
+      <div class="menu-scene">
+        <div class="menu-copy">
+          <p class="eyebrow"><span>五关 · 五时节</span> 节令鼓乐手绘小品</p>
+          <h1 id="game-title" class="game-title">
+            <span>节令</span><span>鼓韵</span>
+            <i class="title-seal" aria-hidden="true">鼓</i>
+          </h1>
+          <p class="tagline">循着四季的鼓点，敲响中国节令里的五段小曲。</p>
+          <p class="menu-poem">春鼓催花 · 夏荷听蛙 · 上元花灯 · 端午竞舟 · 秋分舞影</p>
+          <div class="menu-actions">
+            <button id="btn-start" class="brush-btn primary" type="button">
+              <span>击鼓开戏</span><b aria-hidden="true">→</b>
+            </button>
+            <button id="btn-calibrate" class="brush-btn small" type="button">音画校准</button>
+            <button id="btn-help" class="brush-btn small ghost" type="button">玩法</button>
+          </div>
+          <p class="menu-note">键盘 / 鼠标 / 触屏皆可游玩 <span>·</span> 建议佩戴耳机</p>
+        </div>
+
+        <div class="menu-art" aria-hidden="true">
+          <div class="menu-sun"></div>
+          <div class="menu-cloud cloud-one"></div>
+          <div class="menu-cloud cloud-two"></div>
+          <div class="hanging-lantern lantern-a"><i></i></div>
+          <div class="hanging-lantern lantern-b"><i></i></div>
+          <div class="hero-drum">
+            <div class="hero-stick stick-a"></div>
+            <div class="hero-stick stick-b"></div>
+            <div class="hero-drum-body">
+              <div class="hero-drum-rim"></div>
+              <div class="hero-drum-head">
+                <span class="hero-seal">春</span>
+                <span class="drum-sheen"></span>
+              </div>
+              <div class="hero-drum-pins"></div>
+              <div class="hero-drum-clouds"></div>
+              <div class="hero-drum-handle"></div>
+            </div>
+            <div class="hero-stand"></div>
+            <div class="hero-shadow"></div>
+          </div>
+          <div class="paper-fan"><span>宫</span><span>商</span><span>角</span><span>徵</span><span>羽</span></div>
+          <p class="vertical-motto">鼓之以雷霆<br>润之以风雨</p>
+          <div class="plum-branch"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <footer class="menu-footer">
+        <span>原创 Web Audio 合成音乐</span>
+        <span>无外部图片 / 录音依赖</span>
+        <span id="menu-progress">尚无战绩 · 从立春开始</span>
+      </footer>
+    </section>
+
+    <!-- ================= 选关 ================= -->
+    <section id="screen-select" class="screen screen-select" aria-labelledby="select-title" hidden>
+      <header class="screen-head select-head">
+        <button id="btn-back-menu" class="icon-btn back-btn" type="button" aria-label="返回开始菜单">←</button>
+        <div class="head-copy">
+          <p class="eyebrow">五时节 · 节令地图</p>
+          <h2 id="select-title">选一处节令，落第一声鼓</h2>
+        </div>
+        <button id="btn-sound-select" class="icon-btn sound-btn" type="button" aria-label="切换声音" aria-pressed="true">声</button>
+      </header>
+      <div id="level-grid" class="level-grid" aria-live="polite"></div>
+      <footer class="select-footer">
+        <p>完成一关，下一时节自动解锁。进度保存在本机。</p>
+        <button id="btn-reset-progress" class="text-btn" type="button">重置进度</button>
+      </footer>
+    </section>
+
+    <!-- ================= 游戏 ================= -->
+    <section id="screen-game" class="screen screen-game" aria-labelledby="hud-title" hidden>
+      <header class="game-hud">
+        <button id="btn-quit" class="icon-btn back-btn" type="button" aria-label="退出本关并返回选关">←</button>
+        <div class="game-level-chip">
+          <span id="hud-seal" class="hud-seal">春</span>
+          <div>
+            <strong id="hud-title">击鼓迎春</strong>
+            <small id="hud-chapter">立春 · 第一关</small>
+          </div>
+        </div>
+        <div class="hud-stats">
+          <div class="hud-stat"><span>分数</span><strong id="hud-score">0</strong></div>
+          <div class="hud-stat combo-stat"><span>连击</span><strong id="hud-combo">0</strong></div>
+          <div class="hud-stat"><span>准确率</span><strong id="hud-accuracy">100.0%</strong></div>
+        </div>
+        <button id="btn-sound-game" class="icon-btn sound-btn" type="button" aria-label="切换声音" aria-pressed="true">声</button>
+      </header>
+
+      <div class="game-body">
+        <div id="stage-frame" class="stage-frame">
+          <canvas id="game-canvas" role="img" aria-label="节奏游戏画面"></canvas>
+          <div class="stage-vignette" aria-hidden="true"></div>
+          <div id="count-in" class="count-in" aria-hidden="true"></div>
+          <div id="hold-cue" class="hold-cue" aria-hidden="true" hidden>
+            <span class="hold-cue-kicker" id="hold-cue-kicker">看准节拍环</span>
+            <strong class="hold-cue-word" id="hold-cue-word">准备按住</strong>
+            <span class="hold-cue-bar"><i id="hold-cue-fill"></i></span>
+          </div>
+          <div id="judgement-layer" class="judgement-layer" aria-hidden="true"></div>
+          <div class="in-game-progress" aria-hidden="true">
+            <span id="progress-fill"></span>
+            <i id="progress-marker"></i>
+          </div>
+          <div class="combo-badge" id="combo-badge" aria-hidden="true">
+            <strong id="combo-badge-number">0</strong><span>连击</span>
+          </div>
+          <div class="stage-flash" id="stage-flash" aria-hidden="true"></div>
+          <div class="stage-big-note" id="stage-big-note" aria-hidden="true"></div>
+        </div>
+
+        <div id="touch-deck" class="touch-deck" aria-label="触摸操作区"></div>
+      </div>
+
+      <footer class="game-footer">
+        <p id="game-hint">空格 / 点击画面击鼓</p>
+        <p class="timing-legend" id="timing-legend"><span class="perfect-dot"></span>Perfect ±50ms <span class="good-dot"></span>Good ±100ms</p>
+      </footer>
+
+      <!-- 教程 / 开场提示 -->
+      <div id="tutorial-overlay" class="overlay tutorial-overlay" hidden>
+        <div class="paper-card tutorial-card" role="dialog" aria-modal="true" aria-labelledby="tut-title">
+          <div id="tutorial-art" class="tutorial-art">
+            <div class="tutorial-art-fallback" aria-hidden="true">
+              <b id="tut-art-seal">春</b>
+              <span class="art-ring ring-a"></span>
+              <span class="art-ring ring-b"></span>
+              <span class="art-cloud"></span>
+            </div>
+          </div>
+          <div class="tutorial-content">
+            <p class="eyebrow" id="tut-chapter">立春 · 第一关</p>
+            <h2 id="tut-title">听准鼓心，一击迎春</h2>
+            <p class="tutorial-sub" id="tut-sub">一鼓惊春，百花开遍</p>
+            <ol class="tutorial-steps" id="tut-steps"></ol>
+            <div class="tutorial-meta">
+              <span id="tut-bpm">100 BPM</span>
+              <span id="tut-duration">0:41</span>
+              <span id="tut-control">空格 / 点击</span>
+              <span id="tut-window">Perfect ±50 ms / Good ±100 ms</span>
+            </div>
+            <p class="tutorial-tip" id="tut-tip"></p>
+            <div class="tutorial-actions">
+              <button id="btn-tutorial-back" class="brush-btn small ghost" type="button">返回选关</button>
+              <button id="btn-tutorial-start" class="brush-btn primary" type="button">听四拍，开始</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 结算 ================= -->
+    <section id="screen-result" class="screen screen-result" aria-labelledby="result-heading" hidden>
+      <div class="result-confetti" aria-hidden="true" id="result-confetti"></div>
+      <div class="paper-card result-card">
+        <p class="eyebrow" id="result-chapter">立春 · 第一关</p>
+        <div class="result-grade-wrap">
+          <div id="result-grade" class="result-grade" aria-hidden="true">S</div>
+          <div class="result-title-wrap">
+            <h2 id="result-heading">天籁</h2>
+            <p id="result-sub">一鼓惊春，百花开遍</p>
+          </div>
+        </div>
+        <div class="result-main-score">
+          <span>总得分</span>
+          <strong id="result-score">0</strong>
+        </div>
+        <div class="result-stats">
+          <div><span>Perfect</span><strong id="result-perfect">0</strong></div>
+          <div><span>Good</span><strong id="result-good">0</strong></div>
+          <div><span>Miss</span><strong id="result-miss">0</strong></div>
+          <div><span>准确率</span><strong id="result-accuracy">0.0%</strong></div>
+          <div><span>最高连击</span><strong id="result-combo">0</strong></div>
+          <div><span>音画校准</span><strong id="result-calibration">0 ms</strong></div>
+        </div>
+        <p id="result-unlock" class="result-unlock" hidden>下一时节已解锁</p>
+        <p id="result-newbest" class="result-newbest" hidden>新的最佳成绩</p>
+        <div class="result-actions">
+          <button id="btn-result-select" class="brush-btn small ghost" type="button">选关</button>
+          <button id="btn-result-retry" class="brush-btn small" type="button">再来一遍</button>
+          <button id="btn-result-next" class="brush-btn primary" type="button">下一关 →</button>
+        </div>
+        <p class="result-footnote">鼓声停处，余韵仍在。按 R 可直接重试。</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= 校准弹窗 ================= -->
+  <div id="calibration-overlay" class="overlay modal-overlay" hidden>
+    <div class="paper-card calibration-card" role="dialog" aria-modal="true" aria-labelledby="calibration-title">
+      <button class="modal-close icon-btn" id="btn-calibration-close" type="button" aria-label="关闭校准">×</button>
+      <p class="eyebrow">音画校准</p>
+      <h2 id="calibration-title">把鼓点对到心口</h2>
+      <p class="modal-lede">听到木鱼声时，轻点鼓面或按空格。共 8 拍，系统取中位数。觉得总是慢半拍，也可以手动微调。</p>
+      <div class="calibration-pad-wrap">
+        <button id="calibration-pad" class="calibration-pad" type="button" aria-label="在校准时敲击此鼓面">
+          <span class="cal-pad-ring"></span>
+          <span class="cal-pad-ring small"></span>
+          <span class="cal-pad-center">木鱼</span>
+          <span id="cal-pad-message" class="cal-pad-message">先点“开始 8 拍”</span>
+        </button>
+        <div class="calibration-readout">
+          <div><span>已采样</span><strong id="calibration-count">0 / 8</strong></div>
+          <div><span>测得中位数</span><strong id="calibration-median">—</strong></div>
+          <div><span>将采用的补偿</span><strong id="calibration-offset-label">0 ms</strong></div>
+        </div>
+      </div>
+      <label class="slider-label" for="calibration-range">
+        <span>手动微调</span>
+        <span>−150 ms / +150 ms</span>
+      </label>
+      <input id="calibration-range" class="calibration-range" type="range" min="-150" max="150" step="1" value="0">
+      <div class="calibration-scale"><span>提前判定</span><span>延后判定</span></div>
+      <div class="calibration-actions">
+        <button id="btn-calibration-start" class="brush-btn small" type="button">开始 8 拍</button>
+        <button id="btn-calibration-save" class="brush-btn small primary" type="button">保存校准</button>
+      </div>
+      <p class="calibration-help">补偿值为正时，判定会提前；若你觉得按得刚刚好却被判晚，就把它调大。</p>
+    </div>
+  </div>
+
+  <!-- ================= 玩法说明 ================= -->
+  <div id="help-overlay" class="overlay modal-overlay" hidden>
+    <div class="paper-card help-card" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <button class="modal-close icon-btn" id="btn-help-close" type="button" aria-label="关闭玩法说明">×</button>
+      <p class="eyebrow">玩法 · 五声</p>
+      <h2 id="help-title">看准，听真，落手要稳</h2>
+      <div class="help-grid">
+        <section>
+          <h3>节奏判定</h3>
+          <p>普通关卡与节拍目标相差 <b>±50 ms</b> 为 Perfect，<b>±100 ms</b> 为 Good，超出即 Miss。第三关长按模式更宽容：<b>Perfect ±85 ms / Good ±180 ms</b>，并会在屏幕顶部提示“准备按住 → 按！”，松手还有 0.28 秒缓冲。</p>
+        </section>
+        <section>
+          <h3>五关切换</h3>
+          <p>第一关按任意键 / 点击；第二关和第四关用左右键；第三关长按；第五关只有左、右两面钟，用 ← → 或点击左右钟。每关舞台顶部都会提前提示下一拍；移动端也可以直接点击屏幕上的操作区。</p>
+        </section>
+        <section>
+          <h3>音画校准</h3>
+          <p>不同设备的蓝牙耳机与屏幕延迟不同。若总感觉判定偏差，可先做一次“音画校准”，也可以手动在 ±150 ms 内微调。</p>
+        </section>
+        <section>
+          <h3>存档与声音</h3>
+          <p>关卡进度保存在浏览器本地。首次点击后才会启动 AudioContext；右上角“声”按钮可随时静音。</p>
+        </section>
+      </div>
+      <div class="help-keys">
+        <span><kbd>空格</kbd> 击鼓 / 长按</span>
+        <span><kbd>←</kbd><kbd>→</kbd> 采莲 / 划桨</span>
+        <span><kbd>←</kbd><kbd>→</kbd> 敲左右编钟</span>
+        <span><kbd>Esc</kbd> 退出当前关</span>
+        <span><kbd>R</kbd> 结算后重试</span>
+      </div>
+      <button id="btn-help-ok" class="brush-btn primary" type="button">知道了</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="a11y-status" class="sr-only" aria-live="polite"></div>
+  <noscript>
+    <div class="noscript">《节令鼓韵》需要 JavaScript 才能播放。请在浏览器中启用 JavaScript。</div>
+  </noscript>
+
+  <script src="levels.js" defer></script>
+  <script src="audio.js" defer></script>
+  <script src="main.js" defer></script>
+</body>
+</html>
