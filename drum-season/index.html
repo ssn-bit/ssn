@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>节令鼓韵 · 击鼓迎春</title><link rel="stylesheet" href="styles.css"></head>
+<body><main id="app">
+<canvas id="scene"></canvas><div id="paper"></div>
+<header><button id="home" aria-label="返回首页"><svg width="39" height="40" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"><g transform="rotate(-12 24 24)"><path d="M5 20Q1 44 24 44T43 20" fill="#ce3924"/><ellipse cx="24" cy="20" rx="19" ry="9" fill="#ffda82"/><path d="M10 33Q24 40 38 33" stroke="#ffdb89"/><path d="M7 2L21 19M39 1L28 17" stroke-linecap="round"/></g></svg>节令鼓韵</button><div class="tools"><button id="settings" aria-label="输入校准"><svg viewBox="0 0 24 24"><path d="M3 7h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg><span>校准</span></button><button id="sound" aria-label="声音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z" fill="currentColor"/><path id="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button></div></header>
+<section id="intro"><div class="eyebrow">◆　四 时 五 音　◆</div><h1>节令鼓韵</h1><div id="chapter"></div><button class="primary" id="start">▶　开始演奏</button></section>
+<nav id="chapters"></nav>
+<section id="hud" hidden><div id="stats"></div><div id="progress"></div><div id="judge"></div><canvas id="track"></canvas><div id="pads"></div></section>
+<dialog id="modal"></dialog></main><script src="levels.js"></script><script src="audio.js"></script><script src="main.js"></script></body></html>
